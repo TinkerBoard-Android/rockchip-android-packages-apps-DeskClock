@@ -221,7 +221,7 @@ class ScreensaverActivity : BaseActivity() {
             // When the user interacts with the screen, the navigation bar reappears
             if (visibility and View.SYSTEM_UI_FLAG_HIDE_NAVIGATION == 0) {
                 // We want the screen saver to exit upon user interaction.
-                finish()
+                // finish()
             }
         }
     }
