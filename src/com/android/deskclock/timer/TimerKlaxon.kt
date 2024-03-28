@@ -27,6 +27,7 @@ import com.android.deskclock.AsyncRingtonePlayer
 import com.android.deskclock.LogUtils
 import com.android.deskclock.Utils
 import com.android.deskclock.data.DataModel
+import android.os.PowerManager
 
 /**
  * Manages playing the timer ringtone and vibrating the device.
@@ -51,6 +52,9 @@ object TimerKlaxon {
     fun start(context: Context) {
         // Make sure we are stopped before starting
         stop(context)
+        val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
+        pm.newWakeLock(PowerManager.ACQUIRE_CAUSES_WAKEUP
+                or PowerManager.FULL_WAKE_LOCK, "DeskClockWake").acquire(5000)
         LogUtils.i("TimerKlaxon.start()")
 
         // Look up user-selected timer ringtone.
